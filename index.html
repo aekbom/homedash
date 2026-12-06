@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Automation Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Home Automation Dashboard</h1>
+    <p>A private, self-hosted dashboard for one household: the heat pumps, electricity price and use, the alarm, the
+      lights – and the household's own Volvo cars (battery, charging, whether they are parked at home, and starting
+      pre-climatisation).</p>
+    <p>It runs on the owner's own server at home and is not offered to anyone else.</p>
+
+    <section id="login" hidden>
+      <h2>Volvo login done</h2>
+      <p>Copy this page's address and paste it into the terminal where <code>homedash-volvo-login</code> is waiting.</p>
+      <p><button id="copy" type="button">Copy address</button> <span id="copied" hidden>Copied ✓</span></p>
+      <p class="muted">The login code is after the <code>#</code> in the address. It never leaves this browser and only works
+        together with the dashboard's own secret.</p>
+    </section>
+
+    <p><a href="terms.html">Terms and conditions</a> · <a href="privacy.html">Privacy policy</a></p>
+  </main>
+  <script>
+    // Volvo sends the browser here after login with the code after "#" (never sent to this site).
+    if (/[#&](code|error)=/.test(location.hash)) {
+      document.getElementById('login').hidden = false;
+      document.getElementById('copy').onclick = async () => {
+        await navigator.clipboard.writeText(location.href);
+        document.getElementById('copied').hidden = false;
+      };
+    }
+  </script>
+</body>
+</html>
